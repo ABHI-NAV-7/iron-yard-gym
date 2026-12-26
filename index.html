@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron Yard Gym</title>
+<meta name="description" content="A coached gym for strength, conditioning and small classes. Your first session is free.">
+<meta name="theme-color" content="#f1eee8">
+<link rel="preload" href="vendor/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<script type="module" src="demo-api.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#trial">Skip to the free trial form</a>
+<div id="wipe" aria-hidden="true"></div>
+<canvas id="bar" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo" href="#top" data-name>Iron Yard Gym</a>
+  <nav aria-label="Main"><a href="#training">Training</a><a href="#prices">Prices</a><a href="#week">Timetable</a></nav>
+  <a class="btn" href="#trial">Free trial</a>
+</header>
+<p id="kg" aria-hidden="true"><b>160</b> kg</p>
+
+<main>
+  <section id="top" class="hero" data-scene="chalk">
+    <h1 class="fit"><span>Pick up</span> <span>something</span> <span>heavy</span></h1>
+    <div class="over">
+      <p>Coached strength, conditioning and small classes. Never lifted before? You will by the end of your first hour.</p>
+      <a class="btn red" href="#trial">Book a free trial</a>
+    </div>
+  </section>
+
+  <section id="training" aria-label="Training">
+    <article class="step" data-scene="chalk" data-kg="20" data-plates="0">
+      <h2 class="big">Empty</h2>
+      <div class="copy"><h3>The bar alone weighs 20 kg.</h3><p>Everybody starts with it, including the strongest person in the room. Keep scrolling and we will load it.</p></div>
+    </article>
+    <article class="step" data-scene="red" data-kg="70" data-plates="1">
+      <h2 class="big">Strength</h2>
+      <div class="copy"><h3>Squat, bench, deadlift, press.</h3><p>Three days a week on a written plan. A coach checks your form and tells you when to add weight, and when not to.</p></div>
+    </article>
+    <article class="step" data-scene="blue" data-kg="110" data-plates="2">
+      <h2 class="big">Engine</h2>
+      <div class="copy"><h3>Sled, rower, bike, rope.</h3><p>Forty minutes of intervals that leave you flat on the floor. Then you get up, and next month the stairs feel shorter.</p></div>
+    </article>
+    <article class="step" data-scene="yellow" data-kg="140" data-plates="3">
+      <h2 class="big">Classes</h2>
+      <div class="copy"><h3>Twelve people, one coach.</h3><p>Small enough that the coach sees every rep. Same faces most mornings, so somebody will ask where you were.</p></div>
+    </article>
+    <article class="step" data-scene="green" data-kg="160" data-plates="4">
+      <h2 class="big">Day one</h2>
+      <div class="copy"><h3>Never touched a barbell? Start here.</h3><p>Four sessions to learn the lifts with a light bar. No mirror selfies, no judging, no prior fitness needed.</p><a class="btn" href="#trial">Book a free trial</a></div>
+    </article>
+  </section>
+
+  <section id="lift" data-scene="ink">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 id="call">160 kg. Your turn.</h2>
+    <div id="who" role="group" aria-label="Choose who lifts" hidden>
+      <button type="button" aria-label="Previous lifter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <p aria-live="polite"><b></b><span></span></p>
+      <button type="button" aria-label="Next lifter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+    <button id="hold" type="button"><span>Hold to lift</span></button>
+    <p id="verdict" role="status">Press and hold. Do not let go early.</p>
+  </section>
+
+  <section id="prices" class="flat chalk">
+    <h2>Pay for time,<br>not for extras</h2>
+    <ul id="plans">
+      <li><b>1 month</b><span data-fee="1">₹1,500</span><small>Try it properly</small></li>
+      <li><b>3 months</b><span data-fee="3">₹4,100</span><small>Long enough to see your numbers move</small></li>
+      <li><b>6 months</b><span data-fee="6">₹7,200</span><small>The lowest monthly price</small></li>
+    </ul>
+    <p>Every plan includes the gym floor, all classes and your written plan. No joining fee.</p>
+  </section>
+
+  <section id="week" class="flat ink">
+    <h2>The week</h2>
+    <div id="days" role="group" aria-label="Choose a day"></div>
+    <ol id="slots" aria-live="polite"></ol>
+  </section>
+
+  <section id="trial" class="flat yellow">
+    <div><h2>First one<br>is free</h2>
+      <p>Tell us how to reach you. We will message you on WhatsApp to fix a time.</p>
+      <p id="chat" hidden>In a hurry? <a target="_blank" rel="noopener">Chat with us now</a></p></div>
+    <form id="form" novalidate>
+      <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <fieldset><legend>What do you want?</legend>
+        <label><input type="radio" name="goal" value="Get stronger" checked><span>Get stronger</span></label>
+        <label><input type="radio" name="goal" value="Lose fat"><span>Lose fat</span></label>
+        <label><input type="radio" name="goal" value="Join a class"><span>Join a class</span></label>
+        <label><input type="radio" name="goal" value="Start from zero"><span>Start from zero</span></label></fieldset>
+      <fieldset><legend>When suits you?</legend>
+        <label><input type="radio" name="prefers" value="Morning" checked><span>Morning</span></label>
+        <label><input type="radio" name="prefers" value="Evening"><span>Evening</span></label></fieldset>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="tick"><input type="checkbox" name="consent"><span>You can message me on WhatsApp about my trial.</span></label>
+      <p>This is a demo gym. What you type stays in this browser and is not sent to anyone.</p>
+      <p id="err" role="alert"></p>
+      <button class="btn ink">Book my free trial</button>
+    </form>
+  </section>
+</main>
+
+<footer class="flat red">
+  <p class="fit"><span data-name>Iron Yard Gym</span></p>
+  <div><p data-address>Main Road, above the pharmacy</p><p data-hours>Monday to Saturday, 6 am to 10 pm. Sunday, 7 am to noon.</p>
+  <p><a href="#training">Training</a> <a href="#prices">Prices</a> <a href="#week">Timetable</a> <a href="#trial">Free trial</a></p></div>
+</footer>
+</body>
+</html>
